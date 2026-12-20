@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface: #fbfcff;
+  --surface-2: #ffffff;
+  --surface-3: #f0f3fa;
+  --fg: #12151c;
+  --fg-2: #4f5868;
+  --fg-3: #7b8494;
+  --line: #e3e7f0;
+
+  /* 代码块始终为深色，因此 token 颜色固定 */
+  --tok-comment: #7c869c;
+  --tok-string: #8fe3b0;
+  --tok-keyword: #c4a5ff;
+  --tok-number: #ffc98a;
+  --tok-plain: #d5dae3;
+  --tok-prop: #8fb6ff;
+}
+
+.dark {
+  --surface: #0d0f14;
+  --surface-2: #161920;
+  --surface-3: #1f232c;
+  --fg: #eceff4;
+  --fg-2: #a5adbb;
+  --fg-3: #737d8e;
+  --line: #272c36;
+}
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --color-brand-50: #eef1ff;
+  --color-brand-100: #dde3ff;
+  --color-brand-200: #c2ccff;
+  --color-brand-300: #9aaaff;
+  --color-brand-400: #6f86ff;
+  --color-brand-500: #4d6bfe;
+  --color-brand-600: #3a52e0;
+  --color-brand-700: #2f42b3;
+  --color-brand-800: #2a3a8c;
+  --color-brand-900: #27356d;
+  --color-brand-950: #181e3d;
+
+  --color-aqua-300: #67e8d3;
+  --color-aqua-400: #2fd4b8;
+  --color-aqua-500: #12b99d;
+  --color-aqua-600: #0b8f7b;
+  --color-aqua-700: #0b6b5e;
+
+  --color-ink-300: #c5cbd6;
+  --color-ink-400: #9aa3b2;
+  --color-ink-500: #6b7484;
+  --color-ink-600: #4d5563;
+  --color-ink-700: #3b414c;
+  --color-ink-800: #272b33;
+  --color-ink-900: #181b20;
+
+  --color-ok-400: #34d399;
+  --color-ok-500: #10b981;
+  --color-ok-600: #059669;
+  --color-warn-400: #fbbf24;
+  --color-warn-500: #f59e0b;
+  --color-warn-600: #d97706;
+  --color-bad-400: #fb7185;
+  --color-bad-500: #f43f5e;
+  --color-bad-600: #e11d48;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-dash: dash 1.2s linear infinite;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes dash {
+    to { stroke-dashoffset: -24; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-line: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  border-color: var(--line);
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(77, 107, 254, 0.25);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.tok-comment { color: var(--tok-comment); font-style: italic; }
+.tok-string { color: var(--tok-string); }
+.tok-keyword { color: var(--tok-keyword); }
+.tok-number { color: var(--tok-number); }
+.tok-plain { color: var(--tok-plain); }
+.tok-prop { color: var(--tok-prop); }
+
+.prose-content > * + * {
+  margin-top: 1rem;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(77, 107, 254, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 107, 254, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* 首页 hero 中沿连线移动的小圆点 */
+.travel-dot {
+  position: absolute;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: #4d6bfe;
+  box-shadow: 0 0 8px #4d6bfe;
+  animation: travel 2.4s linear infinite;
+  opacity: 0;
+}
+@keyframes travel {
+  0% { left: 22%; top: 34px; opacity: 0; transform: none; }
+  10% { opacity: 1; }
+  45% { left: 70%; top: 34px; opacity: 0; transform: none; }
+  46% { left: 48%; top: 62px; opacity: 0; transform: rotate(90deg); transform-origin: left top; }
+  55% { opacity: 1; }
+  90% { left: 48%; top: 110px; opacity: 0; transform: rotate(90deg); transform-origin: left top; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
